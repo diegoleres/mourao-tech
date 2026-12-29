@@ -1,6 +1,7 @@
 # Mourão Tech — Otimizador de PC e Jogos
 
 > **Criado por Diego Mourão**
+> **Repositório:** <https://github.com/diegoleres/mourao-tech> · **Download (Windows):** <https://github.com/diegoleres/mourao-tech/releases/latest>
 
 Programa desktop para **diagnosticar, otimizar e limpar qualquer PC gamer com Windows 10/11**, com foco em
 **todos os jogos instalados** — e, de bônus, um preset gráfico automático para quem joga FiveM / GTA RP.
