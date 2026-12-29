@@ -1,0 +1,34 @@
+MOURÃO TECH 1.2.0 — COMO USAR (guia rápido para amigos)
+=======================================================
+
+1. Extraia todo o zip para uma pasta (ex.: Documentos\Mourao Tech).
+2. Duplo clique em "Mourao Tech.exe".
+3. O Windows vai pedir permissão de administrador (UAC) — clique em "Sim".
+4. Se aparecer a tela azul "O Windows protegeu seu PC":
+   clique em "Mais informações" e depois em "Executar assim mesmo".
+   (É só porque o programa não tem certificado de empresa paga.)
+5. O programa abre, analisa o PC em alguns segundos e mostra a pontuação,
+   os alertas e o que pode ser melhorado.
+
+O QUE ELE FAZ
+- Diagnóstico: RAM (canal único / XMP), monitor (Hz), SSD/HD, jogos instalados, rede, overlay, Windows.
+- Otimizações com backup: plano de energia, Modo Jogo, GameDVR, tela cheia, GPU, CPU, HAGS (opcional).
+- Jogos instalados: lê Steam, Epic, GOG, Rockstar, EA, Ubisoft, Battle.net, Riot, Xbox e pastas manuais.
+- Limpeza: temporários e caches antigos (vai para a Lixeira por padrão).
+- Inicialização: desativa programas que abrem com o Windows (nada é desinstalado).
+- Guia BIOS/GPU: passo a passo do que não dá para automatizar.
+
+O QUE ELE NÃO FAZ
+- Não desinstala nada, não mexe na BIOS e não apaga arquivos sem você mandar.
+- Não altera o Painel NVIDIA/AMD (mostra o passo a passo e abre o painel).
+- Não faz nada sem backup nas otimizações.
+
+DICAS
+- Feche o FiveM antes de aplicar o preset gráfico (se você joga FiveM).
+- Para restaurar qualquer otimização: aba "Backups" → selecionar → "Restaurar selecionado".
+- Backup fica em: %LOCALAPPDATA%\MouraoTech\backups
+- Log fica em:    %LOCALAPPDATA%\MouraoTech\logs\app.log
+- Se o antivírus reclamar, é falso positivo (executável feito em Python/PyInstaller sem assinatura).
+  Você pode enviar o arquivo para análise em https://www.microsoft.com/en-us/wdsi/filesubmission
+
+Versão 1.2.0 — projeto Mourão Tech.
