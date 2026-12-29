@@ -7,7 +7,7 @@ import os
 from datetime import datetime
 from pathlib import Path
 
-from . import APP_NAME, __version__, analysis
+from . import APP_NAME, AUTHOR, CREDIT, __version__, analysis
 
 
 def _size(num) -> str:
@@ -68,6 +68,7 @@ def build_text_report(info: dict) -> str:
     lines: list[str] = []
     lines.append("=" * 64)
     lines.append(f"  MOURÃO TECH — DIAGNÓSTICO   |   Pontuação: {a['score']}/100 ({a['score_label']})")
+    lines.append(f"  Otimizador de PC e Jogos  ·  {CREDIT}  ·  v{__version__}")
     lines.append("=" * 64)
 
     cpu = info.get("cpu") or {}
@@ -243,7 +244,7 @@ def build_html_report(info: dict, now: str | None = None) -> str:
     parts.append(f"<!doctype html><html lang='pt-BR'><head><meta charset='utf-8'>"
                  f"<title>{e(APP_NAME)} — Relatório {e(ts)}</title><style>{_CSS}</style></head><body><div class='wrap'>")
     parts.append(f"<h1>{e(APP_NAME)} <span style='color:#ff8a1f'>— Relatório do PC</span></h1>"
-                 f"<div class='sub'>Gerado em {e(ts)} · versão {e(__version__)}</div>")
+                 f"<div class='sub'>Gerado em {e(ts)} · versão {e(__version__)} · {e(CREDIT)}</div>")
 
     # pontuação
     parts.append("<div class='card score'>"
@@ -373,7 +374,7 @@ def build_html_report(info: dict, now: str | None = None) -> str:
             parts.append(f"<tr><th>Preset gráfico</th><td>{e(ev.get('passed'))}/{e(ev.get('total'))} ajustes ideais</td></tr>")
         parts.append("</table></div>")
 
-    parts.append(f"<div class='foot'>{e(APP_NAME)} v{e(__version__)} — relatório gerado automaticamente. "
+    parts.append(f"<div class='foot'>{e(APP_NAME)} v{e(__version__)} — {e(CREDIT)}. Relatório gerado automaticamente. "
                  "Nenhuma alteração foi feita no PC ao gerar este relatório.</div>")
     parts.append("</div></body></html>")
     return "".join(parts)

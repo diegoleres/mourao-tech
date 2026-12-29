@@ -33,8 +33,9 @@ def rich_info():
 class TestReport(unittest.TestCase):
     def test_text_report_sections(self):
         txt = report.build_text_report(rich_info())
-        for needle in ("MOURÃO TECH", "HARDWARE", "PONTUAÇÃO POR CATEGORIA", "ALERTAS E RECOMENDAÇÕES",
-                       "JOGOS INSTALADOS (2)", "LIMPEZA", "INICIALIZAÇÃO", "GPU (agora)", "Rede"):
+        for needle in ("MOURÃO TECH", "Criado por Diego Mourão", "HARDWARE", "PONTUAÇÃO POR CATEGORIA",
+                       "ALERTAS E RECOMENDAÇÕES", "JOGOS INSTALADOS (2)", "LIMPEZA", "INICIALIZAÇÃO",
+                       "GPU (agora)", "Rede"):
             self.assertIn(needle, txt)
         self.assertIn("Jogo no HD", txt)
         self.assertIn("Jogo <Teste> & Cia", txt)
@@ -50,6 +51,7 @@ class TestReport(unittest.TestCase):
             self.assertIn(needle, html)
         self.assertIn("RTX 3060", html)
         self.assertIn("63 °C", html)
+        self.assertIn("Criado por Diego Mourão", html)
 
     def test_history_record_and_load(self):
         tmp = Path(tempfile.mkdtemp(prefix="mourao_hist_"))

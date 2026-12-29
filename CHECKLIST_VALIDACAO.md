@@ -1,4 +1,4 @@
-# Checklist de validação — Mourão Tech v1.2.0
+# Checklist de validação — Mourão Tech v1.3.0 (Criado por Diego Mourão)
 
 Use este roteiro para validar o app em **outro PC** antes de distribuir em escala.
 Anote o resultado de cada item (OK / falhou + print) e, se algo falhar, envie junto:
@@ -6,7 +6,7 @@ Anote o resultado de cada item (OK / falhou + print) e, se algo falhar, envie ju
 
 ## 0. Antes de começar
 - [ ] Baixar o zip da release (ou a pasta `mourao-tech` + `dist\Mourao Tech.exe`).
-- [ ] Confirmar a versão: `python -m mourao_tech --version` → deve mostrar `1.2.0` (ou Propriedades → Detalhes do `.exe`).
+- [ ] Confirmar a versão: `python -m mourao_tech --version` → deve mostrar `1.3.0 — Criado por Diego Mourão` (ou Propriedades → Detalhes do `.exe`).
 - [ ] Anotar a máquina: Windows (10/11, build), CPU, GPU (NVIDIA/AMD/integrada), RAM (pentes e MHz), monitores, idioma do Windows.
 
 ## 1. Abertura e administrador

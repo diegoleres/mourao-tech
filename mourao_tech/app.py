@@ -11,8 +11,8 @@ from pathlib import Path
 from tkinter import (Tk, Canvas, Frame, Label, Text, IntVar, StringVar, TclError, messagebox, ttk,
                      Checkbutton, filedialog)
 
-from . import (APP_NAME, __version__, analysis, backup, cleanup, diagnostics, fivem_preset, games,
-               guides, optimizer, report)
+from . import (APP_NAME, AUTHOR, CREDIT, __version__, analysis, backup, cleanup, diagnostics,
+               fivem_preset, games, guides, optimizer, report)
 from .applog import log_to_file
 from .theme import C, LEVEL_COLORS, f, mono
 from .widgets import FlatButton, ScrollFrame, card, check_row
@@ -134,7 +134,7 @@ class MouraoTechApp(Tk):
         tbox = Frame(left, bg=C.SURFACE)
         tbox.pack(side="left", padx=10)
         Label(tbox, text="MOURÃO TECH", bg=C.SURFACE, fg=C.TEXT, font=f(14, "bold")).pack(anchor="w")
-        Label(tbox, text=f"Otimizador de PC e Jogos  ·  v{__version__}",
+        Label(tbox, text=f"Otimizador de PC e Jogos  ·  {CREDIT}  ·  v{__version__}",
               bg=C.SURFACE, fg=C.MUTED, font=f(9)).pack(anchor="w")
 
         right = Frame(header, bg=C.SURFACE)
@@ -206,6 +206,7 @@ class MouraoTechApp(Tk):
 
         foot = Frame(sidebar, bg=C.SURFACE)
         foot.pack(side="bottom", fill="x", padx=16, pady=14)
+        Label(foot, text=CREDIT, bg=C.SURFACE, fg=C.ACCENT, font=f(9, "bold")).pack(anchor="w", pady=(0, 6))
         Label(foot, text="Backups em:\n%LOCALAPPDATA%\\MouraoTech\\backups",
               bg=C.SURFACE, fg=C.MUTED, font=f(8), justify="left", wraplength=175).pack(anchor="w")
 
@@ -1203,6 +1204,8 @@ class MouraoTechApp(Tk):
                     is_bullet = line.startswith("•")
                     Label(c.body, text=line, bg=C.SURFACE, fg=C.MUTED if is_bullet else C.TEXT,
                           font=f(10), justify="left", anchor="w", wraplength=830).pack(anchor="w", pady=1)
+        Label(wrap, text=f"{APP_NAME} v{__version__}  ·  {CREDIT}", bg=C.BG, fg=C.MUTED,
+              font=f(9)).pack(anchor="w", pady=(2, 4))
 
     def _open_gpu_panel(self):
         if not self.info:

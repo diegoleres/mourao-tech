@@ -24,10 +24,10 @@ def _safe_stdout():
 def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     _safe_stdout()
-    from . import APP_NAME, __version__
+    from . import APP_NAME, AUTHOR, __version__
 
     if "--version" in argv or "-V" in argv:
-        print(f"{APP_NAME} {__version__}")
+        print(f"{APP_NAME} {__version__} — Criado por {AUTHOR}")
         return 0
     if "--help" in argv or "-h" in argv:
         print(__doc__ or "Mourão Tech")

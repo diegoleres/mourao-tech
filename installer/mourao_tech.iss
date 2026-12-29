@@ -4,14 +4,15 @@
 ; pode exibir "Windows protegeu seu PC" até o app ganhar reputação (ou ser assinado).
 
 #define MyAppName "Mourão Tech"
-#define MyAppVersion "1.2.0"
+#define MyAppVersion "1.3.0"
 #define MyAppExeName "Mourao Tech.exe"
 
 [Setup]
 AppId={{8F6C3A52-6E1B-4D2B-9B0E-4B5C7E9A1D23}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
-AppPublisher={#MyAppName}
+AppPublisher=Diego Mourão
+AppCopyright=Criado por Diego Mourão
 DefaultDirName={autopf}\Mourao Tech
 DefaultGroupName={#MyAppName}
 PrivilegesRequired=admin

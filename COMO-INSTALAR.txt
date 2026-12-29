@@ -1,4 +1,5 @@
-MOURÃO TECH 1.2.0 — COMO USAR (guia rápido para amigos)
+MOURÃO TECH 1.3.0 — COMO USAR (guia rápido para amigos)
+              Criado por Diego Mourão
 =======================================================
 
 1. Extraia todo o zip para uma pasta (ex.: Documentos\Mourao Tech).
@@ -31,4 +32,4 @@ DICAS
 - Se o antivírus reclamar, é falso positivo (executável feito em Python/PyInstaller sem assinatura).
   Você pode enviar o arquivo para análise em https://www.microsoft.com/en-us/wdsi/filesubmission
 
-Versão 1.2.0 — projeto Mourão Tech.
+Versão 1.3.0 — Mourão Tech, criado por Diego Mourão.
