@@ -122,6 +122,79 @@ taxa de atualização do monitor, preset do FiveM e teto de ~140 FPS do GTA V Le
   não usa API não documentada da NVIDIA para não arriscar corromper perfis de driver.
 - O FiveM precisa estar **fechado** para aplicar o preset gráfico (o programa avisa).
 
+## Assinatura digital do .exe
+
+Assinar o executável faz o UAC mostrar o **nome do publicador** em vez de "Publicador desconhecido" e é o caminho
+para o SmartScreen deixar de bloquear/avisar em outros PCs.
+
+### Opções de certificado
+
+| Opção | Custo aprox. | SmartScreen | Observações |
+|---|---|---|---|
+| **Autoassinado** (grátis) | R$ 0 | Só some nos PCs onde você instalar o certificado como confiável | Bom para testes e para os seus próprios PCs; não serve para distribuir |
+| **Azure Trusted Signing** (Microsoft) | ~US$ 10/mês | Reputação construída com o tempo | Certificado gerenciado na nuvem, ideal para CI; exige validação de organização (verifique disponibilidade para sua região/CNPJ) |
+| **OV (Organization Validation)** de CA (Sectigo, SSL.com, DigiCert, Certum...) | ~US$ 200–400/ano | Reputação construída com downloads/instalações | Desde 2023 a chave privada precisa ficar em token USB/HSM ou nuvem (eSigner, KeyLocker) |
+| **EV (Extended Validation)** | ~US$ 300–600/ano | Reputação imediata | Validação mais rígida da empresa; mesmo requisito de token/HSM/nuvem |
+| **SignPath Foundation / Certum OSS** | Grátis ou barato | Como OV | Apenas para projetos de código aberto |
+
+### Passo a passo (certificado instalado no Windows, token/HSM ou PFX)
+
+1. Instale o `signtool` (vem no Windows SDK):
+   ```powershell
+   winget install Microsoft.WindowsSDK.10.0.26100
+   ```
+2. Instale o certificado no repositório do usuário (`Cert:\CurrentUser\My`) — no caso de token/HSM, instale o driver
+   do token e importe o certificado; a chave privada fica no hardware.
+3. Assine com o script do projeto (já inclui timestamp RFC 3161 e verificação `/pa`):
+   ```powershell
+   .\tools\sign_exe.ps1 -Subject "Mourao Tech"                       # por nome do certificado (token/HSM/loja)
+   .\tools\sign_exe.ps1 -Thumbprint "0123...ABCD"                    # por thumbprint SHA-1
+   .\tools\sign_exe.ps1 -Pfx C:\cert\mourao.pfx -Password (Read-Host -AsSecureString)
+   ```
+4. Confira manualmente (opcional):
+   ```powershell
+   Get-AuthenticodeSignature "dist\Mourao Tech.exe" | Format-List Status, SignerCertificate, TimeStamperCertificate
+   ```
+
+### Certificado autoassinado (grátis, para os seus PCs)
+
+```powershell
+# 1) Criar o certificado de assinatura de código (PowerShell como administrador)
+$cert = New-SelfSignedCertificate -Type CodeSigningCert -Subject "CN=Mourao Tech (Teste)" `
+  -KeyUsage DigitalSignature -CertStoreLocation "Cert:\CurrentUser\My" `
+  -NotAfter (Get-Date).AddYears(3) -FriendlyName "Mourao Tech Code Signing (teste)"
+
+# 2) Confiar no certificado neste PC (raiz + editores confiáveis) — só faça isso em PCs seus
+Export-Certificate -Cert $cert -FilePath "$env:TEMP\mourao_tech_test.cer" | Out-Null
+Import-Certificate -FilePath "$env:TEMP\mourao_tech_test.cer" -CertStoreLocation "Cert:\CurrentUser\Root" | Out-Null
+Import-Certificate -FilePath "$env:TEMP\mourao_tech_test.cer" -CertStoreLocation "Cert:\CurrentUser\TrustedPublisher" | Out-Null
+
+# 3) Assinar e verificar
+.\tools\sign_exe.ps1 -Subject "Mourao Tech (Teste)"
+```
+
+Em outros PCs o autoassinado continua sendo "publicador desconhecido" até o certificado `.cer` ser importado como
+confiável — por isso ele **não substitui** um certificado de CA para distribuição.
+
+### Azure Trusted Signing (resumo)
+
+Instale o cliente `Microsoft.Trusted.Signing.Client` (NuGet), crie a conta/recurso no Azure e assine com o
+`signtool` usando o dlib + metadata.json gerados no portal:
+
+```powershell
+signtool sign /v /fd SHA256 /tr http://timestamp.acs.microsoft.com /td SHA256 `
+  /dlib "C:\caminho\Azure.CodeSigning.Dlib.dll" /dmdf "C:\caminho\metadata.json" `
+  "dist\Mourao Tech.exe"
+```
+
+### Boas práticas e pegadinhas
+- Use sempre **SHA-256** (`/fd SHA256`) e **timestamp** (`/tr ... /td SHA256`) — o script já faz.
+- **EV** dá reputação imediata no SmartScreen; **OV/Azure Trusted Signing** vão ganhando reputação com o tempo.
+- Se o Defender/SmartScreen marcar o `.exe` como falso positivo mesmo assinado, envie o arquivo em
+  <https://www.microsoft.com/en-us/wdsi/filesubmission> e aguarde a revisão.
+- Nunca versione PFX/senha no git (o `.gitignore` já ignora `*.pfx`, `*.p12`, `*.snk`, `*.cer`).
+- Reassine o `.exe` **depois** de cada `build_exe.cmd` (o build gera um binário novo, sem assinatura).
+
 ## Limitações conhecidas
 
 - **BIOS e painel NVIDIA/AMD não são alterados automaticamente.** O app detecta, alerta e entrega o guia + botão para
